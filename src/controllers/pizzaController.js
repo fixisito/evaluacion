@@ -34,6 +34,8 @@ function registrarPedido(req, res) {
     const precioUnitario = precioBase + (ingredientesExtra * valorExtra);
 
     const total = precioUnitario * parseInt(cantidad, 10);
+    const iva = total * 0.19;
+    const totalConIva = total + iva;
 
     const nuevoPedido = {
         nombreCliente,
@@ -41,7 +43,7 @@ function registrarPedido(req, res) {
         ingredientes: ingredientes.join(', '),
         precioUnitario,
         cantidad: parseInt(cantidad, 10),
-        total
+        totalConIva
     };
 
     pizzaModel.guardarPedido(nuevoPedido);
@@ -56,6 +58,7 @@ function listarPedidos(req, res) {
     let totalAcumulado = 0;
 
     pedidos.forEach(p => {
+        const totalRedondeado = Math.round(p.totalConIva);
         filas += `
             <tr>
                 <td>${p.nombreCliente}</td>
@@ -63,10 +66,10 @@ function listarPedidos(req, res) {
                 <td>${p.ingredientes}</td>
                 <td>$${p.precioUnitario}</td>
                 <td>${p.cantidad}</td>
-                <td>$${p.total}</td>
+                <td>$${totalRedondeado}</td>
             </tr>
         `;
-        totalAcumulado += p.total;
+        totalAcumulado += totalRedondeado;
     });
 
     res.send(`
@@ -87,7 +90,7 @@ function listarPedidos(req, res) {
                         <th>Ingredientes</th>
                         <th>Precio Unitario</th>
                         <th>Cantidad</th>
-                        <th>Total</th>
+                        <th>Total con IVA</th>
                     </tr>
                 </thead>
                 <tbody>
