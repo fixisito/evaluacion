@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pizzería Don Node</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" integrity="sha512-2bBQCjcnw658Lho4nlXJcc6WkV/UxpE/sAokbXPxQNGqmNdQrWqtw26Ns9kFF/yG792pKR1Sx8/Y1Lf1XN4GKA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="container mt-4">
+    <h1 class="mb-4">Bienvenido a Pizzería Don Node</h1>
+    <h2>Registra tu Pedido</h2>
+    
+    <form action="/pedidos" method="POST" class="mb-4">
+        
+        <label class="form-label fw-bold mt-3">Nombre del Cliente:</label>
+        <input type="text" name="nombreCliente" class="form-control" required>
+
+        <label class="form-label fw-bold mt-3">Tamaño de la Pizza:</label>
+        <div class="form-check">
+            <input type="radio" name="tamano" value="Chica" class="form-check-input" required> 
+            <label class="form-check-label">Chica</label>
+        </div>
+        <div class="form-check">
+            <input type="radio" name="tamano" value="Mediana" class="form-check-input" required> 
+            <label class="form-check-label">Mediana</label>
+        </div>
+        <div class="form-check">
+            <input type="radio" name="tamano" value="Grande" class="form-check-input" required> 
+            <label class="form-check-label">Grande</label>
+        </div>
+
+        <label class="form-label fw-bold mt-3">Ingredientes (Debe seleccionar al menos 1. Hasta 3 están incluidos en el precio base):</label>
+        <div class="form-check"><input type="checkbox" name="ingredientes" value="Jamón" class="form-check-input"> <label class="form-check-label">Jamón</label></div>
+        <div class="form-check"><input type="checkbox" name="ingredientes" value="Queso extra" class="form-check-input"> <label class="form-check-label">Queso extra</label></div>
+        <div class="form-check"><input type="checkbox" name="ingredientes" value="Champiñones" class="form-check-input"> <label class="form-check-label">Champiñones</label></div>
+        <div class="form-check"><input type="checkbox" name="ingredientes" value="Aceitunas" class="form-check-input"> <label class="form-check-label">Aceitunas</label></div>
+        <div class="form-check"><input type="checkbox" name="ingredientes" value="Cebolla" class="form-check-input"> <label class="form-check-label">Cebolla</label></div>
+        <div class="form-check"><input type="checkbox" name="ingredientes" value="Pimentón" class="form-check-input"> <label class="form-check-label">Pimentón</label></div>
+        <div class="form-check"><input type="checkbox" name="ingredientes" value="Tocino" class="form-check-input"> <label class="form-check-label">Tocino</label></div>
+
+        <label class="form-label fw-bold mt-3">Cantidad de Pizzas:</label>
+        <input type="number" name="cantidad" min="1" value="1" class="form-control w-25" required>
+
+        <button type="submit" class="btn btn-primary mt-4">Registrar Pedido</button>
+    </form>
+    
+    <a href="/pedidos/lista" class="btn btn-secondary">Ver lista de pedidos registrados</a>
+
+</body>
+</html>
